@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Desain Grafis | Robby Fabian | Miko Katsunagi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS (Animate On Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script>
+        // Konfigurasi warna kustom untuk Tailwind CSS
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'bounce-slow': 'bounce 2s infinite',
+                        'marquee-scroll': 'marquee-scroll 40s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            --color-bg-primary: #111827;
+            --color-bg-secondary: #000000;
+            --color-bg-card: #111827;
+            --color-text-primary: #f3f4f6;
+            --color-text-muted: #9ca3af;
+            --color-text-header: #4b5563;
+            --color-accent: #34d399;
+            --color-border: #374151;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        header.scrolled {
+            background-color: color-mix(in srgb, var(--color-bg-primary) 80%, transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        @keyframes marquee-scroll-karya {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+        .animate-marquee-scroll-karya {
+            animation: marquee-scroll-karya 40s linear infinite;
+        }
+
+        #animated-role {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        #animated-role.exiting {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        #animated-role.entering {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .project-item img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .project-marquee {
+            -webkit-mask-image: linear-gradient(to right, transparent, white 10%, white 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, white 10%, white 90%, transparent);
+        }
+
+        @keyframes marquee-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(-100% - 2.5rem)); }
+        }
+
+        @keyframes text-reveal {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal-text {
+            animation: text-reveal 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+            opacity: 0;
+        }
+
+        #project-modal.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        #project-modal .modal-content {
+            transform: scale(0.9) translateY(10px);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+        }
+        #project-modal.visible .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--color-accent);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+            height: 1.1em;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Animated Gradient Background */
+        .animated-gradient {
+            background: linear-gradient(135deg, var(--color-bg-secondary), var(--color-accent), var(--color-bg-secondary));
+            background-size: 400% 400%;
+            animation: move-gradient 20s ease infinite;
+            opacity: 0.15;
+            filter: blur(100px);
+        }
+
+        @keyframes move-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+    
+    <div class="fixed inset-0 z-[-1] animated-gradient"></div>
+    
+    <div class="relative z-10">
+        <!-- Header / Navigasi -->
+        <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+            <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+                <a href="#" class="text-xl font-bold tracking-wider h-7 text-[var(--color-text-primary)]">
+                    <span id="typing-name-nav"></span>
+                </a>
+                <nav class="hidden md:flex space-x-10 text-sm font-medium text-[var(--color-text-muted)]">
+                    <a href="#karya" class="hover:text-[var(--color-accent)] transition-colors duration-300">Karya</a>
+                    <a href="#tentang" class="hover:text-[var(--color-accent)] transition-colors duration-300">Tentang</a>
+                    <a href="#kontak" class="hover:text-[var(--color-accent)] transition-colors duration-300">Kontak</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="pt-24">
+            <!-- Bagian Hero -->
+            <section class="min-h-screen flex flex-col justify-center relative">
+                <div class="container mx-auto px-6">
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter">
+                        <span class="block text-[var(--color-text-header)] reveal-text" style="animation-delay: 200ms;">Creative Designer</span>
+                        <span id="animated-role" class="block text-[var(--color-accent)] h-24 md:h-32">Social Media Designer</span>
+                    </h1>
+                    <p class="mt-8 max-w-2xl text-base md:text-lg text-[var(--color-text-muted)] reveal-text" style="animation-delay: 400ms;">
+                        Halo! Saya seorang desainer visual dengan fokus pada pengembangan merek dan desain produk. Saya membantu bisnis bertumbuh dengan menciptakan pengalaman visual yang berkesan.
+                    </p>
+                    <div class="mt-12 reveal-text" style="animation-delay: 600ms;">
+                         <a href="#karya" class="inline-block bg-[var(--color-accent)] text-[var(--color-bg-primary)] font-bold py-3 px-8 rounded-full hover:brightness-110 transition-all duration-300">
+                            Lihat Karya Saya
+                        </a>
+                    </div>
+                </div>
+                 <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
+                    <a href="#karya" aria-label="Scroll down">
+                        <svg class="w-8 h-8 text-gray-600 animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Marquee / Teks Berjalan -->
+            <section class="py-6 bg-[var(--color-accent)] border-y border-emerald-600">
+                <div class="marquee flex overflow-hidden">
+                    <div class="flex shrink-0 items-center animate-marquee-scroll-karya">
+                        <span class="text-2xl font-bold uppercase mx-8 text-[var(--color-bg-primary)]">KARYA UNGGULAN</span>
+                        <span class="text-4xl font-bold text-[var(--color-bg-primary)] mx-4">*</span>
+                        <span class="text-2xl font-bold uppercase mx-8 text-[var(--color-bg-primary)]">KARYA UNGGULAN</span>
+                        <span class="text-4xl font-bold text-[var(--color-bg-primary)] mx-4">*</span>
+                        <span class="text-2xl font-bold uppercase mx-8 text-[var(--color-bg-primary)]">KARYA UNGGULAN</span>
+                        <span class="text-4xl font-bold text-[var(--color-bg-primary)] mx-4">*</span>
+                        <span class="text-2xl font-bold uppercase mx-8 text-[var(--color-bg-primary)]">KARYA UNGGULAN</span>
+                        <span class="text-4xl font-bold text-[var(--color-bg-primary)] mx-4">*</span>
+                    </div>
+                    <div class="flex shrink-0 items-center animate-marquee-scroll-karya" aria-hidden="true">
+                        <span class="text-2xl font-bold uppercase mx-8 text-[var(--color-bg-primary)]">KARYA UNGGULAN</span>
+                        <span class="text-4xl font-bold text-[var(--color-bg-primary)] mx-4">*</span>
+                        <span class="text-2xl font-bold uppercase mx-8 text-[var(--color-bg-primary)]">KARYA UNGGULAN</span>
+                        <span class="text-4xl font-bold text-[var(--color-bg-primary)] mx-4">*</span>
+                        <span class="text-2xl font-bold uppercase mx-8 text-[var(--color-bg-primary)]">KARYA UNGGULAN</span>
+                        <span class="text-4xl font-bold text-[var(--color-bg-primary)] mx-4">*</span>
+                        <span class="text-2xl font-bold uppercase mx-8 text-[var(--color-bg-primary)]">KARYA UNGGULAN</span>
+                        <span class="text-4xl font-bold text-[var(--color-bg-primary)] mx-4">*</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian Portofolio -->
+            <section id="karya" class="py-20 md:py-32">
+                <div class="container mx-auto px-6 text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-5xl font-bold">Karya Pilihan</h2>
+                    <p class="text-lg text-[var(--color-text-muted)] mt-4 max-w-2xl mx-auto">Berikut adalah beberapa proyek yang telah saya kerjakan, mencakup berbagai disiplin ilmu desain.</p>
+                </div>
+
+                <div class="project-marquee flex overflow-hidden">
+                    <div class="flex shrink-0 items-center justify-around gap-10 animate-marquee-scroll">
+                        <!-- Project items here... -->
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/1.jpg" alt="Gambar Proyek 1"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Arctic Monkeys Fan Poster</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/2.jpg" alt="Gambar Proyek 2"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Archeron Honkai:Star Rail</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/3.jpg" alt="Gambar Proyek 3"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Cole Palmer Poster</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/4.jpg" alt="Gambar Proyek 4"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Liverpool Poster</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                    </div>
+                    <div class="flex shrink-0 items-center justify-around gap-10 animate-marquee-scroll" aria-hidden="true">
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/6.jpg" alt="Gambar Proyek 1"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Paris Saint Germaint</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/7.jpg" alt="Gambar Proyek 2"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Marcus Rashford Barcelona</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/8.jpg" alt="Gambar Proyek 3"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Real Madrid Poster</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/9.jpg" alt="Gambar Proyek 4"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Talulah Arknight</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                    </div>
+                    <div class="flex shrink-0 items-center justify-around gap-10 animate-marquee-scroll" aria-hidden="true">
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/10.jpg" alt="Gambar Proyek 1"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Original Character</h3><p class="text-sm text-gray-300 mt-1">Ilustasi</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/11.jpg" alt="Gambar Proyek 2"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Original Character</h3><p class="text-sm text-gray-300 mt-1">Ilustrasi</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/12.jpg" alt="Gambar Proyek 3"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Original Character</h3><p class="text-sm text-gray-300 mt-1">Ilustrasi</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/13.jpg" alt="Gambar Proyek 4"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Zhu Yuan Zenles Zone Zero</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                        <div class="project-item group relative block overflow-hidden rounded-lg shadow-2xl w-[400px] h-[500px] shrink-0 cursor-pointer"><img src="assets/14.jpg" alt="Gambar Proyek 5"><div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300"></div><div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"><h3 class="text-2xl font-bold text-white">Yunli Honkai:Star Rail</h3><p class="text-sm text-gray-300 mt-1">Poster Design</p></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian Tentang Saya -->
+            <section id="tentang" class="py-20 md:py-32 bg-[var(--color-bg-secondary)]">
+                <div class="container mx-auto px-6" data-aos="fade-up">
+                    <div class="max-w-4xl mx-auto bg-[var(--color-bg-card)] rounded-2xl shadow-2xl overflow-hidden">
+                        <!-- Banner -->
+                        <div class="h-48 md:h-64 bg-gray-800">
+                            <img src="assets/Banner.jpg" class="w-full h-full object-cover" alt="Banner profil">
+                        </div>
+
+                        <div class="p-8 md:p-12 flex flex-col items-center -mt-24">
+                            <!-- Foto Profil -->
+                            <div class="relative">
+                                <img src="assets/Profil2.jpg" alt="Foto profil" class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-[var(--color-bg-card)] object-cover shadow-lg">
+                                <div class="absolute inset-0 rounded-full ring-4 ring-[var(--color-accent)] ring-opacity-50 animate-pulse"></div>
+                            </div>
+                            
+                            <!-- Nama -->
+                            <h2 id="typing-name-profile" class="text-3xl md:text-4xl font-bold mt-6 h-12 md:h-16 text-center"></h2>
+
+                            <!-- Deskripsi -->
+                            <p class="text-lg text-[var(--color-text-muted)] mt-4 text-center max-w-xl leading-relaxed">
+                                Saya seorang desainer multi-disiplin dengan pengalaman 2 tahun. Saya terobsesi dengan detail, tipografi, dan bagaimana desain dapat memecahkan masalah nyata.
+                            </p>
+
+                            <!-- Ikon Media Sosial -->
+                            <div class="flex items-center justify-center flex-wrap gap-x-6 gap-y-4 mt-8">
+                                <a href="https://www.instagram.com/mikoograph_?igsh=cWN0eTc1MzF6Y3dn" aria-label="Instagram" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-transform hover:scale-110"><i class="fa-brands fa-instagram text-3xl"></i></a>
+                                <a href="https://www.linkedin.com/in/robby-fabian-4b9564341?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" aria-label="LinkedIn" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-transform hover:scale-110"><i class="fa-brands fa-linkedin-in text-3xl"></i></a>
+                                <a href="https://www.behance.net/rrqfabian" aria-label="Behance" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-transform hover:scale-110"><i class="fa-brands fa-behance text-3xl"></i></a>
+                                <a href="#" aria-label="X (Twitter)" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-transform hover:scale-110"><i class="fa-brands fa-x-twitter text-3xl"></i></a>
+                                <a href="https://wa.me/message/P7NPJV5NUOPVF1" aria-label="WhatsApp" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-transform hover:scale-110"><i class="fa-brands fa-whatsapp text-3xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layanan & Tools -->
+                    <div class="max-w-4xl mx-auto mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="200">
+                        <div class="bg-[var(--color-bg-card)] p-8 rounded-2xl">
+                            <h4 class="font-bold text-[var(--color-text-primary)] mb-3 text-lg">Services</h4>
+                            <ul class="text-[var(--color-text-muted)] space-y-2">
+                                <li>&mdash; UI/UX Design</li>
+                                <li>&mdash; Illustration</li>
+                                <li>&mdash; Movie Poster Design</li>
+                            </ul>
+                        </div>
+                        <div class="bg-[var(--color-bg-card)] p-8 rounded-2xl">
+                            <h4 class="font-bold text-[var(--color-text-primary)] mb-3 text-lg">Tools</h4>
+                            <ul class="text-[var(--color-text-muted)] space-y-2">
+                                <li>&mdash; Figma</li>
+                                <li>&mdash; Adobe Illustrator</li>
+                                <li>&mdash; Adobe Photoshop</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Bagian Kontak / Footer -->
+            <footer id="kontak" class="py-20 md:py-32 text-center" data-aos="fade-up" data-aos-duration="1000">
+                 <div class="container mx-auto px-6">
+                    <h2 class="text-3xl md:text-4xl font-bold leading-tight mb-4">Tertarik untuk Berkolaborasi?</h2>
+                    <p class="text-[var(--color-text-muted)] mb-12 max-w-2xl mx-auto">Isi formulir di bawah ini, dan biarkan AI membantu Anda menyusun brief yang sempurna.</p>
+                    
+                    <form id="contact-form" class="max-w-2xl mx-auto text-left">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-[var(--color-text-muted)] mb-2">Nama Anda</label>
+                                <input type="text" id="name" name="name" class="w-full bg-[color-mix(in_srgb,var(--color-bg-primary)_90%,white)] border border-[var(--color-border)] rounded-lg p-3 focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)] outline-none transition-all" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-[var(--color-text-muted)] mb-2">Email Anda</label>
+                                <input type="email" id="email" name="email" class="w-full bg-[color-mix(in_srgb,var(--color-bg-primary)_90%,white)] border border-[var(--color-border)] rounded-lg p-3 focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)] outline-none transition-all" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="brief" class="block text-sm font-medium text-[var(--color-text-muted)] mb-2">Ceritakan Ide Proyek Anda</label>
+                            <textarea id="brief" name="brief" rows="4" class="w-full bg-[color-mix(in_srgb,var(--color-bg-primary)_90%,white)] border border-[var(--color-border)] rounded-lg p-3 focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)] outline-none transition-all" placeholder="Contoh: Saya butuh logo untuk kedai kopi saya..."></textarea>
+                        </div>
+                         <div id="gemini-loader" class="text-center text-sm text-[var(--color-text-muted)] my-4 hidden">
+                            <span>✨ AI sedang menyempurnakan brief Anda...</span>
+                        </div>
+                        <div class="text-center mb-8">
+                            <button type="button" id="gemini-assist-btn" class="inline-block bg-transparent border-2 border-[var(--color-accent)] text-[var(--color-accent)] font-bold py-3 px-8 rounded-full text-md hover:bg-[var(--color-accent)] hover:text-[var(--color-bg-primary)] transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                                ✨ Bantu Saya Sempurnakan Brief
+                            </button>
+                        </div>
+                        <div class="text-center">
+                             <button type="submit" class="inline-block bg-[var(--color-accent)] text-[var(--color-bg-primary)] font-bold py-4 px-16 rounded-full text-lg hover:brightness-110 transition-all duration-300 transform hover:scale-105">
+                                Kirim Pesan
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-20 pt-10 border-t border-[var(--color-border)] flex flex-col sm:flex-row justify-between items-center text-sm text-[var(--color-text-muted)]">
+                        <p>&copy; <span id="year"></span> Robby Fabian | Miko Katsunagi.</p>
+                        <div class="flex space-x-6 mt-4 sm:mt-0">
+                            <a href="https://www.behance.net/rrqfabian" class="hover:text-[var(--color-text-primary)] transition-colors">Behance</a>
+                            <a href="https://www.instagram.com/mikoograph_?igsh=cWN0eTc1MzF6Y3dn" class="hover:text-[var(--color-text-primary)] transition-colors">Instagram</a>
+                            <a href="https://www.linkedin.com/in/robby-fabian-4b9564341?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="hover:text-[var(--color-text-primary)] transition-colors">LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal (Popup) Proyek -->
+    <div id="project-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 opacity-0 invisible transition-opacity duration-300">
+        <div class="modal-content relative w-full max-w-lg">
+            <button id="close-modal" class="absolute -top-12 right-0 text-white hover:text-[var(--color-accent)] transition-colors"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            <div class="bg-[var(--color-bg-card)] rounded-lg shadow-2xl overflow-hidden">
+                <img id="modal-img" src="" alt="Gambar Proyek" class="w-full h-auto object-contain max-h-[70vh]">
+                <div class="p-6">
+                    <h3 id="modal-title" class="text-xl font-bold"></h3>
+                    <p id="modal-category" class="text-md text-[var(--color-accent)] mt-1"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Switcher -->
+    <button id="theme-switcher" aria-label="Ganti Tema" class="fixed bottom-8 right-8 z-50 w-14 h-14 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center hover:bg-white/20 transition-all transform hover:scale-110">
+        <i class="fa-solid fa-palette text-xl"></i>
+    </button>
+    
+    <!-- AOS (Animate On Scroll) Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50,
+        });
+
+        // --- Skrip untuk Header ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // --- Skrip untuk Teks Animasi Role ---
+        const roles = ["Social Media Designer", "Graphic Designer Designer", "UI/UX Designer", "Ilustrasi"];
+        let roleIndex = 0;
+        const roleElement = document.getElementById('animated-role');
+        setInterval(() => {
+            roleElement.classList.add('exiting');
+            setTimeout(() => {
+                roleIndex = (roleIndex + 1) % roles.length;
+                roleElement.textContent = roles[roleIndex];
+                roleElement.classList.remove('exiting');
+                roleElement.classList.add('entering');
+                setTimeout(() => roleElement.classList.remove('entering'), 400);
+            }, 400);
+        }, 2500);
+
+        // --- Skrip untuk Modal Proyek ---
+        document.querySelectorAll('.project-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const modal = document.getElementById('project-modal');
+                document.getElementById('modal-img').src = item.querySelector('img').src;
+                document.getElementById('modal-title').textContent = item.querySelector('h3').textContent;
+                document.getElementById('modal-category').textContent = item.querySelector('p').textContent;
+                modal.classList.add('visible');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('visible');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('project-modal').classList.contains('visible')) {
+                closeModal();
+            }
+        });
+
+        // --- Skrip untuk Animasi Mengetik Nama ---
+        function startTypingAnimation(element, text) {
+            if (!element) return;
+            let i = 0, isDeleting = false;
+            (function type() {
+                const currentText = text.substring(0, i);
+                element.innerHTML = `${currentText}<span class="typing-cursor"></span>`;
+                let timeout = isDeleting ? 75 : 150;
+                i += isDeleting ? -1 : 1;
+                if (i > text.length) { isDeleting = true; timeout = 2000; }
+                if (i < 0) { isDeleting = false; timeout = 500; i = 0;}
+                setTimeout(type, timeout);
+            })();
+        }
+        
+        // --- Skrip untuk Pengubah Tema ---
+        const themeSwitcher = document.getElementById('theme-switcher');
+        const themes = [
+            {
+                name: 'green-dark',
+                colors: {
+                    '--color-bg-primary': '#111827', '--color-bg-secondary': '#000000', '--color-bg-card': '#111827', '--color-text-primary': '#f3f4f6',
+                    '--color-text-muted': '#9ca3af', '--color-text-header': '#4b5563', '--color-accent': '#34d399', '--color-border': '#374151',
+                }
+            },
+            {
+                name: 'light-blue',
+                colors: {
+                    '--color-bg-primary': '#f3f4f6', '--color-bg-secondary': '#e5e7eb', '--color-bg-card': '#ffffff', '--color-text-primary': '#1f2937',
+                    '--color-text-muted': '#4b5563', '--color-text-header': '#9ca3af', '--color-accent': '#3b82f6', '--color-border': '#d1d5db',
+                }
+            },
+            {
+                name: 'synthwave',
+                colors: {
+                    '--color-bg-primary': '#2a214d', '--color-bg-secondary': '#1e1a3e', '--color-bg-card': '#2a214d', '--color-text-primary': '#f3f4f6',
+                    '--color-text-muted': '#a7a2c0', '--color-text-header': '#7c73a1', '--color-accent': '#f472b6', '--color-border': '#4a407c',
+                }
+            },
+            {
+                name: 'crimson-night',
+                colors: {
+                    '--color-bg-primary': '#121212', '--color-bg-secondary': '#000000', '--color-bg-card': '#1E1E1E', '--color-text-primary': '#EAEAEA',
+                    '--color-text-muted': '#A0A0A0', '--color-text-header': '#666666', '--color-accent': '#DC2626', '--color-border': '#333333',
+                }
+            },
+            {
+                name: 'golden-hour',
+                colors: {
+                    '--color-bg-primary': '#FFFBEB', '--color-bg-secondary': '#FEF3C7', '--color-bg-card': '#FFFFFF', '--color-text-primary': '#374151',
+                    '--color-text-muted': '#6B7280', '--color-text-header': '#9CA3AF', '--color-accent': '#F97316', '--color-border': '#E5E7EB',
+                }
+            },
+            {
+                name: 'mono-light',
+                colors: {
+                    '--color-bg-primary': '#FFFFFF', '--color-bg-secondary': '#F9FAFB', '--color-bg-card': '#FFFFFF', '--color-text-primary': '#111827',
+                    '--color-text-muted': '#6B7280', '--color-text-header': '#9CA3AF', '--color-accent': '#111827', '--color-border': '#E5E7EB',
+                }
+            }
+        ];
+        let currentThemeIndex = 0;
+
+        function applyTheme(theme) {
+            for (const [key, value] of Object.entries(theme.colors)) {
+                document.documentElement.style.setProperty(key, value);
+            }
+            localStorage.setItem('portfolio-theme', theme.name);
+            const themeIndex = themes.findIndex(t => t.name === theme.name);
+            currentThemeIndex = themeIndex !== -1 ? themeIndex : 0;
+        }
+
+        themeSwitcher.addEventListener('click', () => {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            applyTheme(themes[currentThemeIndex]);
+        });
+
+        // --- Skrip untuk Gemini Brief Assistant ---
+        const geminiBtn = document.getElementById('gemini-assist-btn');
+        const briefTextarea = document.getElementById('brief');
+        const loader = document.getElementById('gemini-loader');
+
+        geminiBtn.addEventListener('click', async () => {
+            const userBrief = briefTextarea.value;
+            if (userBrief.trim().length < 10) {
+                alert('Tolong tuliskan ide awal proyek Anda terlebih dahulu (minimal 10 karakter).');
+                return;
+            }
+
+            loader.classList.remove('hidden');
+            geminiBtn.disabled = true;
+            
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            const systemPrompt = "Anda adalah asisten kreatif yang membantu calon klien menulis brief proyek untuk seorang desainer grafis. Tugas Anda adalah membaca ide awal klien, lalu menambahkan 3 pertanyaan lanjutan yang relevan dan mendalam di bawahnya untuk membantu desainer lebih memahami kebutuhan proyek. Jaga agar bahasa tetap ramah, profesional, dan dalam Bahasa Indonesia. Kembalikan HANYA teks asli dari klien diikuti dengan pertanyaan-pertanyaan baru Anda.";
+
+            const payload = {
+                contents: [{ parts: [{ text: userBrief }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error(`API request failed: ${response.status}`);
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    briefTextarea.value = candidate.content.parts[0].text;
+                    briefTextarea.style.height = 'auto';
+                    briefTextarea.style.height = briefTextarea.scrollHeight + 'px';
+                } else {
+                    console.error('No valid content in Gemini response:', result);
+                    briefTextarea.value += "\n\n(AI tidak dapat memberikan saran saat ini.)";
+                }
+            } catch (error) {
+                console.error('Error calling Gemini API:', error);
+                briefTextarea.value += "\n\n(Terjadi kesalahan saat menghubungi AI.)";
+            } finally {
+                loader.classList.add('hidden');
+                geminiBtn.disabled = false;
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedThemeName = localStorage.getItem('portfolio-theme') || 'green-dark';
+            const savedTheme = themes.find(t => t.name === savedThemeName) || themes[0];
+            applyTheme(savedTheme);
+
+            const navNameElement = document.getElementById('typing-name-nav');
+            const profileNameElement = document.getElementById('typing-name-profile');
+            const textToType = "Robby Fabian | Miko Katsunagi";
+            startTypingAnimation(navNameElement, textToType);
+            if (profileNameElement) {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        startTypingAnimation(profileNameElement, textToType);
+                        observer.disconnect();
+                    }
+                }, { threshold: 0.1 });
+                observer.observe(profileNameElement);
+            }
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
+
+
